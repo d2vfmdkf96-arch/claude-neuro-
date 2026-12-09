@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head &amp; Neck Practical Trainer</title>
+<style>
+:root{--bg:#eef0ea;--ink:#1d2a2e;--mut:#5b6b6f;--panel:#fbfcf8;--line:#c9d0c6;--nerve:#d9a826;--ok:#2f7d4f;--bad:#b23b3b;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161d20;--ink:#e6ebe4;--mut:#9aa9ac;--panel:#1f292d;--line:#34444a;--ok:#6fcf97;--bad:#ef8b8b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:700;line-height:1.2}
+h1{font-size:1.9rem;margin:.2rem 0}
+.sub{color:var(--mut);margin:0 0 1.2rem}
+nav{display:flex;gap:.25rem;border-bottom:2px solid var(--line);margin-bottom:1rem}
+nav button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:.6rem 1rem;font:inherit;color:var(--mut);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--nerve);font-weight:600}
+button,select,input{font:inherit;color:inherit}
+select,input{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.5rem;width:100%}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:.55rem 1rem;cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--nerve);outline-offset:2px}
+#card{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--nerve);border-radius:6px;padding:1.5rem;min-height:15rem;cursor:pointer;margin:1rem 0}
+#card small,.hint{color:var(--mut)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.opt{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem;margin:.4rem 0;cursor:pointer}
+.opt.right{border-color:var(--ok);border-width:2px}.opt.wrong{border-color:var(--bad);border-width:2px}
+#q{font-size:1.05rem}#fb{min-height:3rem}
+label{display:block;margin:.5rem 0;color:var(--mut);font-size:.9rem}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+li{margin:.6rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Head &amp; Neck Practical Trainer</h1>
+<p class="sub">Flashcards, quizzes and a case builder for the lab practical.</p>
+<label>Category <select id="cat"></select></label>
+<nav role="tablist">
+<button id="t-cards" role="tab" aria-selected="true">Flashcards</button>
+<button id="t-quiz" role="tab" aria-selected="false">Quiz</button>
+<button id="t-case" role="tab" aria-selected="false">Practice case</button>
+</nav>
+
+<section id="p-cards">
+<div id="card" tabindex="0" role="button" aria-label="Flip card"></div>
+<p id="count" class="hint"></p>
+<div class="row">
+<button class="btn alt" id="prev">Previous</button>
+<button class="btn alt" id="next">Next</button>
+<button class="btn" id="know">Mark known</button>
+<button class="btn alt" id="reset">Reset progress</button>
+</div>
+</section>
+
+<section id="p-quiz" hidden>
+<p id="score" class="hint">Score: 0 / 0</p>
+<div id="q"></div><div id="opts"></div><p id="fb" aria-live="polite"></p>
+<button class="btn" id="nq" hidden>Next question</button>
+</section>
+
+<section id="p-case" hidden>
+<p>58-year-old woman, 8 months of dysphagia, hoarse voice, right deep ear pain, nasal regurgitation, lost posterior-tongue taste, right shoulder droop and weak head turn to the left. MRI: dural mass in the right inferior posterior fossa passing through a skull base opening; narrowed venous outflow.</p>
+<p class="hint">Pick 7 structures from at least 3 categories, max 3 per category.</p>
+<div id="slots"></div><datalist id="names"></datalist>
+<div class="row"><button class="btn" id="check">Check my tags</button><button class="btn alt" id="answer">Show a model answer</button></div>
+<div id="res" aria-live="polite"></div>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
